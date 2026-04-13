@@ -32,9 +32,9 @@ make dev
 如果需要分别启动服务：
 
 ```bash
-cd api
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+cp .env.example .env
+pip install -r api/requirements.txt
+PYTHONPATH=src uvicorn api.main:app --reload --port 8000 --env-file .env
 ```
 
 ```bash
